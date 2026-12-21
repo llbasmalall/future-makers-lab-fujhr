@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797830701046,
+      "tag": "0000_future_makers_lab_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797830833699,
+      "tag": "0001_first_admin_setup",
+      "breakpoints": true
+    }
+  ]
+}

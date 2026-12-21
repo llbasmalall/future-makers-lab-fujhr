@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as IdeasRouteImport } from './routes/ideas'
+import { Route as LabRouteImport } from './routes/lab'
+import { Route as LearningRouteImport } from './routes/learning'
+import { Route as LegoRouteImport } from './routes/lego'
+import { Route as ProgramRouteImport } from './routes/program'
+import { Route as RateRouteImport } from './routes/rate'
+import { Route as TeamDeskRouteImport } from './routes/team-desk'
+import { Route as VisitRouteImport } from './routes/visit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdeasRoute = IdeasRouteImport.update({
+  id: '/ideas',
+  path: '/ideas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabRoute = LabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningRoute = LearningRouteImport.update({
+  id: '/learning',
+  path: '/learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegoRoute = LegoRouteImport.update({
+  id: '/lego',
+  path: '/lego',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramRoute = ProgramRouteImport.update({
+  id: '/program',
+  path: '/program',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RateRoute = RateRouteImport.update({
+  id: '/rate',
+  path: '/rate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamDeskRoute = TeamDeskRouteImport.update({
+  id: '/team-desk',
+  path: '/team-desk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitRoute = VisitRouteImport.update({
+  id: '/visit',
+  path: '/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/gallery': typeof GalleryRoute
+  '/ideas': typeof IdeasRoute
+  '/lab': typeof LabRoute
+  '/learning': typeof LearningRoute
+  '/lego': typeof LegoRoute
+  '/program': typeof ProgramRoute
+  '/rate': typeof RateRoute
+  '/team-desk': typeof TeamDeskRoute
+  '/visit': typeof VisitRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/gallery': typeof GalleryRoute
+  '/ideas': typeof IdeasRoute
+  '/lab': typeof LabRoute
+  '/learning': typeof LearningRoute
+  '/lego': typeof LegoRoute
+  '/program': typeof ProgramRoute
+  '/rate': typeof RateRoute
+  '/team-desk': typeof TeamDeskRoute
+  '/visit': typeof VisitRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/gallery': typeof GalleryRoute
+  '/ideas': typeof IdeasRoute
+  '/lab': typeof LabRoute
+  '/learning': typeof LearningRoute
+  '/lego': typeof LegoRoute
+  '/program': typeof ProgramRoute
+  '/rate': typeof RateRoute
+  '/team-desk': typeof TeamDeskRoute
+  '/visit': typeof VisitRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/gallery'
+    | '/ideas'
+    | '/lab'
+    | '/learning'
+    | '/lego'
+    | '/program'
+    | '/rate'
+    | '/team-desk'
+    | '/visit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/gallery'
+    | '/ideas'
+    | '/lab'
+    | '/learning'
+    | '/lego'
+    | '/program'
+    | '/rate'
+    | '/team-desk'
+    | '/visit'
+  id:
+    | '__root__'
+    | '/'
+    | '/gallery'
+    | '/ideas'
+    | '/lab'
+    | '/learning'
+    | '/lego'
+    | '/program'
+    | '/rate'
+    | '/team-desk'
+    | '/visit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GalleryRoute: typeof GalleryRoute
+  IdeasRoute: typeof IdeasRoute
+  LabRoute: typeof LabRoute
+  LearningRoute: typeof LearningRoute
+  LegoRoute: typeof LegoRoute
+  ProgramRoute: typeof ProgramRoute
+  RateRoute: typeof RateRoute
+  TeamDeskRoute: typeof TeamDeskRoute
+  VisitRoute: typeof VisitRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ideas': {
+      id: '/ideas'
+      path: '/ideas'
+      fullPath: '/ideas'
+      preLoaderRoute: typeof IdeasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab': {
+      id: '/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof LabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning': {
+      id: '/learning'
+      path: '/learning'
+      fullPath: '/learning'
+      preLoaderRoute: typeof LearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lego': {
+      id: '/lego'
+      path: '/lego'
+      fullPath: '/lego'
+      preLoaderRoute: typeof LegoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/program': {
+      id: '/program'
+      path: '/program'
+      fullPath: '/program'
+      preLoaderRoute: typeof ProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rate': {
+      id: '/rate'
+      path: '/rate'
+      fullPath: '/rate'
+      preLoaderRoute: typeof RateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team-desk': {
+      id: '/team-desk'
+      path: '/team-desk'
+      fullPath: '/team-desk'
+      preLoaderRoute: typeof TeamDeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visit': {
+      id: '/visit'
+      path: '/visit'
+      fullPath: '/visit'
+      preLoaderRoute: typeof VisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GalleryRoute: GalleryRoute,
+  IdeasRoute: IdeasRoute,
+  LabRoute: LabRoute,
+  LearningRoute: LearningRoute,
+  LegoRoute: LegoRoute,
+  ProgramRoute: ProgramRoute,
+  RateRoute: RateRoute,
+  TeamDeskRoute: TeamDeskRoute,
+  VisitRoute: VisitRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

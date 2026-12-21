@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Arabic RTL site: `<html lang="ar" dir="rtl">`; shared header/footer live in `src/components/site.tsx` and wrap `<Outlet />` in `__root.tsx`. Why: one layout for every page.
+- Public reads and anonymous inserts go through the browser Supabase client under RLS; public aggregates come from security-definer SQL functions, never from table reads. Why: visitor names and ratings stay admin-only.
+- The team dashboard lives at an unlinked route and no public component may link to it; staff sign in with a username mapped to an internal address by `usernameToEmail`. Why: the owner wants no visible admin entry.
+- Admin rights come only from `user_roles` via `has_role`; the first admin is claimed once through `claim_first_admin`. Why: no client-side or hardcoded role checks.
