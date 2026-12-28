@@ -1,12 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import brickBase from "@/assets/brick-base.jpg";
-import brickBond from "@/assets/brick-bond.jpg";
-import brickBridge from "@/assets/brick-bridge.jpg";
-import brickDetail from "@/assets/brick-detail.jpg";
-import brickFort from "@/assets/brick-fort.jpg";
-import brickOffice from "@/assets/brick-office.jpg";
 import { ProjectCard } from "@/components/project-card";
 import { Brick, LoadError, SectionTitle } from "@/components/site";
 import { Button } from "@/components/ui/button";
@@ -31,15 +25,15 @@ export const Route = createFileRoute("/lego")({
 });
 
 const IDEAS = [
-  { image: brickOffice, alt: "مكتب من قطع البناء فيه شاشة وكرسي وروبوت مساعد", tone: "maroon", tag: "تحدي الأسبوع", title: "مكتب المستقبل", text: "كيف سيبدو مكتبك بعد عشر سنوات؟ ابنِه في 20 دقيقة." },
-  { image: brickBridge, alt: "جسر من عشرين قطعة فوقه كوب ماء", tone: "gold", tag: "فكرة سريعة", title: "جسر بعشرين قطعة", text: "أطول جسر يتحمّل كوب ماء، بعشرين قطعة فقط." },
-  { image: brickFort, alt: "قلعة من قطع البناء بجانب جبل ونخلة", tone: "ink", tag: "تحدي الشهر", title: "رمز من الفجيرة", text: "قلعة، صقر، أو جبل: اختر رمزاً وابنِه مع فريقك." },
+  { tone: "maroon", tag: "تحدي الأسبوع", title: "مكتب المستقبل", text: "كيف سيبدو مكتبك بعد عشر سنوات؟ ابنِه في 20 دقيقة." },
+  { tone: "gold", tag: "فكرة سريعة", title: "جسر بعشرين قطعة", text: "أطول جسر يتحمّل كوب ماء، بعشرين قطعة فقط." },
+  { tone: "ink", tag: "تحدي الشهر", title: "رمز من الفجيرة", text: "قلعة، صقر، أو جبل: اختر رمزاً وابنِه مع فريقك." },
 ] as const;
 
 const STEPS = [
-  { image: brickBase, alt: "برج ثابت على قاعدة عريضة بجانب برج نحيف سقط", n: "1", title: "ابدأ بقاعدة ثابتة", text: "قاعدة عريضة تعني مجسّماً لا يسقط." },
-  { image: brickBond, alt: "جدار متشابك متماسك بجانب أعمدة منفصلة تميل", n: "2", title: "شبّك القطع كالطوب", text: "لا تضع الفواصل فوق بعضها، التشبيك يقوّي البناء." },
-  { image: brickDetail, alt: "بيت من قطع البناء مزيّن بالزهور والنوافذ", n: "3", title: "أضف التفاصيل في النهاية", text: "الشكل العام أولاً، ثم الألوان واللمسات." },
+  { n: "1", title: "ابدأ بقاعدة ثابتة", text: "قاعدة عريضة تعني مجسّماً لا يسقط." },
+  { n: "2", title: "شبّك القطع كالطوب", text: "لا تضع الفواصل فوق بعضها، التشبيك يقوّي البناء." },
+  { n: "3", title: "أضف التفاصيل في النهاية", text: "الشكل العام أولاً، ثم الألوان واللمسات." },
 ] as const;
 
 function LegoPage() {
@@ -82,7 +76,6 @@ function LegoPage() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {IDEAS.map((c) => (
             <Brick key={c.title} tone={c.tone} studs={4}>
-              <img src={c.image} alt={c.alt} width={1200} height={900} loading="lazy" className="mb-5 aspect-[4/3] w-full rounded-xl object-cover" />
               <p className="text-sm font-bold opacity-80">{c.tag}</p>
               <h3 className="mt-2 text-2xl">{c.title}</h3>
               <p className="mt-2 opacity-85">{c.text}</p>
@@ -97,7 +90,6 @@ function LegoPage() {
           <ol className="mt-8 grid gap-5 md:grid-cols-3">
             {STEPS.map((s) => (
               <li key={s.n} className="rounded-3xl border border-border bg-card p-6 shadow-paper">
-                <img src={s.image} alt={s.alt} width={1200} height={900} loading="lazy" className="mb-4 aspect-[4/3] w-full rounded-2xl object-cover" />
                 <span className="font-latin text-5xl font-semibold text-gold">{s.n}</span>
                 <h3 className="mt-2 text-xl text-primary">{s.title}</h3>
                 <p className="mt-1 text-muted-foreground">{s.text}</p>
@@ -121,8 +113,9 @@ function LegoPage() {
           </div>
         )}
         <p className="mt-8 rounded-2xl bg-gold-soft p-5 font-bold text-accent-foreground">
-          صوّرت إبداعك؟ اعرضه على فريق المختبر في زيارتك ليضيفه إلى المعرض.
+          صوّرت إبداعك؟ ارفعه إلى لوحة الزوار ليظهر بعد موافقة الفريق.
         </p>
+        <Button asChild variant="gold" className="mt-4"><Link to="/wall">صوّر إبداعك وشاركه</Link></Button>
       </section>
     </>
   );

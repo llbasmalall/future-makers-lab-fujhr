@@ -15,6 +15,20 @@
       "when": 1797830833699,
       "tag": "0001_first_admin_setup",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798453681357,
+      "tag": "0002_visitor_lego_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798453773539,
+      "tag": "0003_optimize_build_review_policies",
+      "breakpoints": true
     }
   ]
 }

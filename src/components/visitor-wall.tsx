@@ -1,57 +1,19 @@
-import { usePassport } from "@/lib/passport";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Camera } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { brickNumber, WALL_COLS, wallState } from "@/lib/wall";
+import { visitorBuildsQuery } from "@/lib/visitor-builds";
 
-const COLORS: Record<string, string> = {
-  ".": "bg-maroon-soft",
-  g: "bg-gold",
-  c: "bg-gold-soft",
-  w: "bg-background",
-  k: "bg-ink",
-  m: "bg-chart-4",
-  s: "bg-gold",
-};
-
-export function VisitorWall({ visitors, className }: { visitors: number; className?: string }) {
-  const passport = usePassport();
-  const { wall, laid, mural } = wallState(visitors);
-  const mine = passport?.number;
-
-  return (
-    <div
-      role="img"
-      aria-label={`جدار الزوار: ${laid} قطعة في لوحة «${mural.title}»`}
-      dir="ltr"
-      className={cn("grid gap-px rounded-2xl bg-maroon-deep p-2 sm:gap-0.5 sm:p-4", className)}
-      style={{ gridTemplateColumns: `repeat(${WALL_COLS}, minmax(0, 1fr))` }}
-    >
-      {mural.rows.flatMap((row, r) =>
-        Array.from(row, (cell, c) => {
-          const n = brickNumber(wall, r, c);
-          const isLaid = n <= visitors;
-          return (
-            <span
-              key={n}
-              className={cn(
-                "flex aspect-square items-center justify-center rounded-[2px] sm:rounded-sm",
-                isLaid ? cn(COLORS[cell], "shadow-stud") : "bg-primary-foreground/5",
-                isLaid && n > visitors - 12 && "brick-drop",
-                isLaid && n === mine && "relative z-10 ring-2 ring-primary-foreground sm:ring-4",
-              )}
-              style={
-                isLaid ? { animationDelay: `${Math.max(0, n - visitors + 11) * 60}ms` } : undefined
-              }
-            >
-              <span
-                className={cn(
-                  "size-1/2 rounded-full",
-                  isLaid ? "bg-primary-foreground/15 shadow-stud" : "bg-primary-foreground/5",
-                )}
-              />
-            </span>
-          );
-        }),
-      )}
-    </div>
-  );
+export function VisitorWall({ className, offset = 0, compact = false }: { className?: string; offset?: number; compact?: boolean }) {
+  const { data } = useSuspenseQuery(visitorBuildsQuery(offset));
+  if (!data.length) return <div className={cn("rounded-3xl border-2 border-dashed border-gold/50 p-10 text-center", className)}>
+    <Camera className="mx-auto size-12 text-gold" />
+    <p className="mt-4 text-2xl font-black">هنا مكان إبداعك</p>
+    <p className="mt-2">ابنِ شيئاً بقطع LEGO، صوّره وشاركه. تظهر الصور هنا بعد موافقة الفريق.</p>
+  </div>;
+  return <div className={cn("grid gap-5 sm:grid-cols-2", !compact && "lg:grid-cols-3", className)}>
+    {(compact ? data.slice(0, 4) : data).map((build) => <figure key={build.id} className="overflow-hidden rounded-2xl border-4 border-gold bg-card p-2 text-card-foreground shadow-paper">
+      <img src={build.url} alt={build.title} width={800} height={600} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-contain" />
+      <figcaption className="px-3 py-4 text-xl font-black text-primary">{build.title}</figcaption>
+    </figure>)}
+  </div>;
 }

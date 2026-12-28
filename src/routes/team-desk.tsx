@@ -5,6 +5,7 @@ import { Star, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
+import { BuildReview } from "@/components/build-review";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -172,6 +173,7 @@ function Dashboard() {
           <TabsTrigger value="ideas">الأفكار</TabsTrigger>
           <TabsTrigger value="workshops">الورش والبرنامج</TabsTrigger>
           <TabsTrigger value="projects">المعرض وLEGO</TabsTrigger>
+          <TabsTrigger value="visitor-builds">صور الزوار</TabsTrigger>
         </TabsList>
         <TabsContent value="overview"><Overview /></TabsContent>
         <TabsContent value="visits"><Visits /></TabsContent>
@@ -179,6 +181,7 @@ function Dashboard() {
         <TabsContent value="ideas"><Ideas /></TabsContent>
         <TabsContent value="workshops"><Workshops /></TabsContent>
         <TabsContent value="projects"><Projects /></TabsContent>
+        <TabsContent value="visitor-builds"><BuildReview /></TabsContent>
       </Tabs>
     </div>
   );

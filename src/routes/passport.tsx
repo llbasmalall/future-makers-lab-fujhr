@@ -190,7 +190,7 @@ function Cover({ passport }: { passport: Passport | null | undefined }) {
             )}
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
               <Link to="/wall" className="underline underline-offset-4 hover:text-gold">
-                قطعتي على جدار الزوار
+                شارك صورة إبداعك
               </Link>
               <Link to="/visit" className="underline underline-offset-4 hover:text-gold">
                 جواز لزائر آخر

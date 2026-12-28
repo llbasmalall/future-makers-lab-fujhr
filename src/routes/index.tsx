@@ -6,6 +6,7 @@ import { Brick, LoadError, SectionTitle } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { VisitorWall } from "@/components/visitor-wall";
 import { DAYS, images, projectImage } from "@/lib/content";
+import { visitorBuildsQuery } from "@/lib/visitor-builds";
 import { STATIONS } from "@/lib/passport";
 import { projectsQuery, statsQuery, workshopsQuery } from "@/lib/queries";
 
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(statsQuery),
+      context.queryClient.ensureQueryData(visitorBuildsQuery()),
       context.queryClient.ensureQueryData(workshopsQuery),
       context.queryClient.ensureQueryData(projectsQuery),
     ]);
@@ -268,8 +270,8 @@ function Index() {
         </div>
         <div className="flex flex-col rounded-3xl bg-primary p-6 text-primary-foreground sm:p-8">
           <h2 className="text-4xl font-black">جدار الزوار</h2>
-          <p className="mt-2 text-lg text-primary-foreground/80">كل زيارة تضع قطعة، والقطع معاً ترسم لوحة.</p>
-          <VisitorWall visitors={stats.visitors} className="my-6" />
+          <p className="mt-2 text-lg text-primary-foreground/80">صور إبداعات LEGO التي صنعها زوار المختبر.</p>
+          <VisitorWall compact className="my-6" />
           <Button asChild variant="gold" size="xl" className="mt-auto">
             <Link to="/wall">شاهد الجدار</Link>
           </Button>

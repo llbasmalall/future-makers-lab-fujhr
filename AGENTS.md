@@ -35,3 +35,5 @@ use the editor.
 - Public reads and anonymous inserts go through the browser Supabase client under RLS; public aggregates come from security-definer SQL functions, never from table reads. Why: visitor names and ratings stay admin-only.
 - The team dashboard lives at an unlinked route and no public component may link to it; staff sign in with a username mapped to an internal address by `usernameToEmail`. Why: the owner wants no visible admin entry.
 - Admin rights come only from `user_roles` via `has_role`; the first admin is claimed once through `claim_first_admin`. Why: no client-side or hardcoded role checks.
+
+- Visitor LEGO photos use a private Cloud bucket and visit UUID capability for submission; public RPCs omit visit IDs and expose only approved builds, with signed photo URLs. Why: visitors need no accounts and unpublished photos stay private.

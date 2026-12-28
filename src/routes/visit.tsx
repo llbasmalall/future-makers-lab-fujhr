@@ -76,7 +76,7 @@ function VisitPage() {
             <p className="mt-2 text-lg text-muted-foreground">
               أنت الزائر رقم{" "}
               <strong className="font-latin text-primary tabular-nums">{done.number}</strong>.
-              قطعتك الآن على جدار الزوار، وجوازك جاهز لجمع أختام المحطات الست.
+              جوازك جاهز لجمع أختام المحطات الست. صنعت شيئاً بقطع LEGO؟ صوّره وشاركه على لوحة الزوار.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="gold" size="xl">
@@ -85,7 +85,7 @@ function VisitPage() {
                 </Link>
               </Button>
               <Button asChild variant="outline" size="xl">
-                <Link to="/wall">شاهد قطعتك</Link>
+                <Link to="/wall">شارك صورة إبداعك</Link>
               </Button>
             </div>
             <Link

@@ -143,6 +143,42 @@ export type Database = {
         }
         Relationships: []
       }
+      visitor_builds: {
+        Row: {
+          approved: boolean
+          created_at: string
+          id: string
+          photo_path: string
+          title: string
+          visit_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved?: boolean
+          created_at?: string
+          id?: string
+          photo_path: string
+          title: string
+          visit_id: string
+        }
+        Update: {
+          approved?: boolean
+          created_at?: string
+          id?: string
+          photo_path?: string
+          title?: string
+          visit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visitor_builds_visit_id_fkey"
+            columns: ["visit_id"]
+            isOneToOne: false
+            referencedRelation: "visits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       visits: {
         Row: {
           created_at: string
@@ -217,6 +253,7 @@ export type Database = {
     }
     Functions: {
       admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      build_photo_visible: { Args: { path: string }; Returns: boolean }
       claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       get_admin_breakdown: {
         Args: Record<PropertyKey, never>
@@ -246,6 +283,15 @@ export type Database = {
           workshops: number
         }[]
       }
+      get_visitor_builds: {
+        Args: { _offset?: number }
+        Returns: {
+          created_at: string
+          id: string
+          photo_path: string
+          title: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -253,6 +299,11 @@ export type Database = {
         }
         Returns: boolean
       }
+      submit_visitor_build: {
+        Args: { _photo_path: string; _title: string; _visit_id: string }
+        Returns: string
+      }
+      valid_build_upload: { Args: { path: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

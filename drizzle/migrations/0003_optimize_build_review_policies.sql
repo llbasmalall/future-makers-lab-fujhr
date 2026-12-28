@@ -1,0 +1,4 @@
+ALTER POLICY "Team manages visitor builds" ON public.visitor_builds USING ((select public.has_role((select auth.uid()),'admin'))) WITH CHECK ((select public.has_role((select auth.uid()),'admin')));
+DROP POLICY "Read published build photos" ON storage.objects;
+ALTER POLICY "Team reads build photos" ON storage.objects USING(bucket_id='visitor-builds' AND (public.build_photo_visible(name) OR (select public.has_role((select auth.uid()),'admin'))));
+CREATE POLICY "Visitors read published build photos" ON storage.objects FOR SELECT TO anon USING(bucket_id='visitor-builds' AND public.build_photo_visible(name));
