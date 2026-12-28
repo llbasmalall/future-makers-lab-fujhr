@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Star } from "lucide-react";
+import { BookOpenCheck, Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { images, validateVisit, VISIT_REASONS } from "@/lib/content";
+import { issuePassport } from "@/lib/passport";
 import { statsQuery } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +42,11 @@ function VisitPage() {
       const stats = await qc.fetchQuery({ ...statsQuery, staleTime: 0 });
       return { id, number: stats.visitors };
     },
-    onSuccess: (r) => setDone(r),
+    onSuccess: (r) => {
+      issuePassport({ name: name.trim(), reason, visitId: r.id, number: r.number });
+      setDone(r);
+      window.scrollTo({ top: 0 });
+    },
     onError: () => toast.error("لم يتم التسجيل، حاول مرة أخرى"),
   });
 
@@ -71,18 +76,25 @@ function VisitPage() {
             <p className="mt-2 text-lg text-muted-foreground">
               أنت الزائر رقم{" "}
               <strong className="font-latin text-primary tabular-nums">{done.number}</strong>.
-              استمتع بوقتك، وقبل أن تغادر أخبرنا كيف كانت الزيارة.
+              قطعتك الآن على جدار الزوار، وجوازك جاهز لجمع أختام المحطات الست.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="gold" size="xl">
-                <Link to="/rate" search={{ v: done.id }}>
-                  <Star /> قيّم زيارتك
+                <Link to="/passport">
+                  <BookOpenCheck /> افتح جوازك
                 </Link>
               </Button>
               <Button asChild variant="outline" size="xl">
-                <Link to="/program">ماذا يوجد اليوم؟</Link>
+                <Link to="/wall">شاهد قطعتك</Link>
               </Button>
             </div>
+            <Link
+              to="/rate"
+              search={{ v: done.id }}
+              className="mt-5 inline-block font-bold text-primary underline underline-offset-4"
+            >
+              قبل أن تغادر، قيّم زيارتك
+            </Link>
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-8">

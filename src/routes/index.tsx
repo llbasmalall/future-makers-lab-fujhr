@@ -4,7 +4,9 @@ import { ArrowLeft, Blocks, Bot, Images, Lightbulb, Star } from "lucide-react";
 
 import { Brick, LoadError, SectionTitle } from "@/components/site";
 import { Button } from "@/components/ui/button";
+import { VisitorWall } from "@/components/visitor-wall";
 import { DAYS, images, projectImage } from "@/lib/content";
+import { STATIONS } from "@/lib/passport";
 import { projectsQuery, statsQuery, workshopsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/")({
@@ -239,6 +241,38 @@ function Index() {
               })}
             </div>
           </Link>
+        </div>
+      </section>
+
+      {/* PASSPORT + WALL */}
+      <section className="mx-auto grid max-w-7xl gap-5 px-4 pb-16 sm:px-6 lg:grid-cols-2">
+        <div className="flex flex-col rounded-3xl bg-gold p-6 text-gold-foreground sm:p-8">
+          <h2 className="text-4xl font-black">جواز المختبر</h2>
+          <p className="mt-2 text-lg font-bold">
+            امسح رمز كل محطة بكاميرا هاتفك، واجمع الأختام الستة.
+          </p>
+          <ol className="my-7 grid flex-1 grid-cols-2 content-center gap-3 sm:grid-cols-3">
+            {STATIONS.map((st, i) => (
+              <li
+                key={st.id}
+                className="rounded-2xl border-2 border-dashed border-gold-foreground/50 px-3 py-4 text-center"
+              >
+                <span className="font-latin text-lg font-semibold">{i + 1}</span>
+                <span className="block text-xl font-black">{st.ar}</span>
+              </li>
+            ))}
+          </ol>
+          <Button asChild size="xl">
+            <Link to="/passport">افتح جوازك</Link>
+          </Button>
+        </div>
+        <div className="flex flex-col rounded-3xl bg-primary p-6 text-primary-foreground sm:p-8">
+          <h2 className="text-4xl font-black">جدار الزوار</h2>
+          <p className="mt-2 text-lg text-primary-foreground/80">كل زيارة تضع قطعة، والقطع معاً ترسم لوحة.</p>
+          <VisitorWall visitors={stats.visitors} className="my-6" />
+          <Button asChild variant="gold" size="xl" className="mt-auto">
+            <Link to="/wall">شاهد الجدار</Link>
+          </Button>
         </div>
       </section>
 

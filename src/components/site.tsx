@@ -9,12 +9,18 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "الرئيسية" },
+  { to: "/passport", label: "جواز المختبر" },
   { to: "/learning", label: "الدورات والورش" },
   { to: "/program", label: "برنامج الأسبوع" },
   { to: "/lego", label: "عالم LEGO" },
   { to: "/gallery", label: "معرض الأعمال" },
   { to: "/ideas", label: "بنك الأفكار" },
   { to: "/lab", label: "المختبر الافتراضي" },
+] as const;
+
+const MOBILE_EXTRA = [
+  { to: "/wall", label: "جدار الزوار" },
+  { to: "/rate", label: "قيّم زيارتك" },
 ] as const;
 
 export function SiteHeader() {
@@ -35,12 +41,13 @@ export function SiteHeader() {
         </Link>
 
         <nav className="ms-auto hidden items-center gap-1 xl:flex" aria-label="التنقل الرئيسي">
-          {NAV.map((n) => (
+          {/* The logo already links home, which leaves room for the other pages. */}
+          {NAV.slice(1).map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: true }}
-              className="rounded-full px-3 py-2 text-sm font-bold text-foreground/75 transition-colors hover:bg-gold-soft hover:text-primary data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+              className="rounded-full px-2.5 py-2 text-sm whitespace-nowrap font-bold text-foreground/75 transition-colors hover:bg-gold-soft hover:text-primary data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
             >
               {n.label}
             </Link>
@@ -60,7 +67,7 @@ export function SiteHeader() {
           <SheetContent side="right" className="w-72">
             <SheetTitle className="px-4 pt-4 text-primary">القائمة</SheetTitle>
             <nav className="flex flex-col gap-1 p-4" aria-label="قائمة الجوال">
-              {[...NAV, { to: "/rate", label: "قيّم زيارتك" } as const].map((n) => (
+              {[...NAV, ...MOBILE_EXTRA].map((n) => (
                 <Link
                   key={n.to}
                   to={n.to}
@@ -104,6 +111,9 @@ export function SiteFooter() {
           </Button>
           <Button asChild variant="paper" className="rounded-full">
             <Link to="/rate">قيّم زيارتك</Link>
+          </Button>
+          <Button asChild variant="paper" className="rounded-full">
+            <Link to="/wall">جدار الزوار</Link>
           </Button>
         </div>
       </div>

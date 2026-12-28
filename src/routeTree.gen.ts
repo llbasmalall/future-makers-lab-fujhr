@@ -15,10 +15,12 @@ import { Route as IdeasRouteImport } from './routes/ideas'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as LearningRouteImport } from './routes/learning'
 import { Route as LegoRouteImport } from './routes/lego'
+import { Route as PassportRouteImport } from './routes/passport'
 import { Route as ProgramRouteImport } from './routes/program'
 import { Route as RateRouteImport } from './routes/rate'
 import { Route as TeamDeskRouteImport } from './routes/team-desk'
 import { Route as VisitRouteImport } from './routes/visit'
+import { Route as WallRouteImport } from './routes/wall'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +52,11 @@ const LegoRoute = LegoRouteImport.update({
   path: '/lego',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PassportRoute = PassportRouteImport.update({
+  id: '/passport',
+  path: '/passport',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramRoute = ProgramRouteImport.update({
   id: '/program',
   path: '/program',
@@ -70,6 +77,11 @@ const VisitRoute = VisitRouteImport.update({
   path: '/visit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WallRoute = WallRouteImport.update({
+  id: '/wall',
+  path: '/wall',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -78,10 +90,12 @@ export interface FileRoutesByFullPath {
   '/lab': typeof LabRoute
   '/learning': typeof LearningRoute
   '/lego': typeof LegoRoute
+  '/passport': typeof PassportRoute
   '/program': typeof ProgramRoute
   '/rate': typeof RateRoute
   '/team-desk': typeof TeamDeskRoute
   '/visit': typeof VisitRoute
+  '/wall': typeof WallRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -90,10 +104,12 @@ export interface FileRoutesByTo {
   '/lab': typeof LabRoute
   '/learning': typeof LearningRoute
   '/lego': typeof LegoRoute
+  '/passport': typeof PassportRoute
   '/program': typeof ProgramRoute
   '/rate': typeof RateRoute
   '/team-desk': typeof TeamDeskRoute
   '/visit': typeof VisitRoute
+  '/wall': typeof WallRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,10 +119,12 @@ export interface FileRoutesById {
   '/lab': typeof LabRoute
   '/learning': typeof LearningRoute
   '/lego': typeof LegoRoute
+  '/passport': typeof PassportRoute
   '/program': typeof ProgramRoute
   '/rate': typeof RateRoute
   '/team-desk': typeof TeamDeskRoute
   '/visit': typeof VisitRoute
+  '/wall': typeof WallRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,10 +135,12 @@ export interface FileRouteTypes {
     | '/lab'
     | '/learning'
     | '/lego'
+    | '/passport'
     | '/program'
     | '/rate'
     | '/team-desk'
     | '/visit'
+    | '/wall'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -129,10 +149,12 @@ export interface FileRouteTypes {
     | '/lab'
     | '/learning'
     | '/lego'
+    | '/passport'
     | '/program'
     | '/rate'
     | '/team-desk'
     | '/visit'
+    | '/wall'
   id:
     | '__root__'
     | '/'
@@ -141,10 +163,12 @@ export interface FileRouteTypes {
     | '/lab'
     | '/learning'
     | '/lego'
+    | '/passport'
     | '/program'
     | '/rate'
     | '/team-desk'
     | '/visit'
+    | '/wall'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -154,10 +178,12 @@ export interface RootRouteChildren {
   LabRoute: typeof LabRoute
   LearningRoute: typeof LearningRoute
   LegoRoute: typeof LegoRoute
+  PassportRoute: typeof PassportRoute
   ProgramRoute: typeof ProgramRoute
   RateRoute: typeof RateRoute
   TeamDeskRoute: typeof TeamDeskRoute
   VisitRoute: typeof VisitRoute
+  WallRoute: typeof WallRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -204,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/passport': {
+      id: '/passport'
+      path: '/passport'
+      fullPath: '/passport'
+      preLoaderRoute: typeof PassportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/program': {
       id: '/program'
       path: '/program'
@@ -232,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wall': {
+      id: '/wall'
+      path: '/wall'
+      fullPath: '/wall'
+      preLoaderRoute: typeof WallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -242,10 +282,12 @@ const rootRouteChildren: RootRouteChildren = {
   LabRoute: LabRoute,
   LearningRoute: LearningRoute,
   LegoRoute: LegoRoute,
+  PassportRoute: PassportRoute,
   ProgramRoute: ProgramRoute,
   RateRoute: RateRoute,
   TeamDeskRoute: TeamDeskRoute,
   VisitRoute: VisitRoute,
+  WallRoute: WallRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
